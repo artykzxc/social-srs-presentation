@@ -2,15 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Социализация личности · Социология</title>
-  <link rel="stylesheet" href="slides.css">
-  <script src="slides.js" defer></script>
+  <script type="module" src="/src/main.ts"></script>
 </head>
 <body>
-<main id="stage" aria-label="Презентация по социологии">
-<div id="deck">
-  <section class="slide cover active" aria-label="Титульный слайд">
+<main class="reveal" id="stage" aria-label="Презентация по социологии">
+<div class="slides" id="deck">
+  <section class="slide cover" data-display="grid" aria-label="Титульный слайд">
     <div class="cover-copy">
       <div class="discipline"><i></i> Социология</div>
       <h1>Социализация<br><em>личности</em></h1>
@@ -42,6 +42,7 @@
   </section>
 
   <section class="slide ink" aria-label="Ресоциализация">
+    <div class="sculpture" aria-hidden="true"></div>
     <header>Смена привычных норм</header><h2>Ресоциализация</h2>
     <p class="lead">Иногда новая среда требует пересмотреть глубоко усвоенное правило. Меняется и поведение, и смысл, который человек ему придаёт.</p>
     <div class="shift">
@@ -53,12 +54,13 @@
 
   <section class="slide" aria-label="Агенты социализации">
     <header>Агенты</header><h2>Кто передаёт нормы?</h2>
+    <div class="agent-layout"><div id="network" aria-hidden="true"></div>
     <div class="agents">
       <div><h3>Семья и близкие</h3><p>Через повседневные дела учат заботиться о других и договариваться.</p></div>
       <div><h3>Сверстники</h3><p>В компании друзей человек узнаёт, какие шутки уместны и когда нужна поддержка.</p></div>
       <div><h3>Школа и вуз</h3><p>Учителя и одногруппники показывают, как обсуждать идеи и работать вместе.</p></div>
       <div><h3>Рабочий коллектив</h3><p>Коллеги знакомят новичка с профессиональными правилами и обычаями.</p></div>
-      <div><h3>Медиа</h3><p>Фильмы и блоги предлагают образы успеха, дружбы и семейной жизни.</p></div>
+      <div><h3>Медиа</h3><p>Фильмы и блоги предлагают образы успеха, дружбы и семейной жизни.</p></div></div>
     </div>
   </section>
 
@@ -90,6 +92,19 @@
     <p class="takeaway">Если позже он поддержит соперника, потому что сам считает это правильным, появится основание говорить об интериоризации.</p>
   </section>
 
+  <section class="slide observation" aria-label="Учебное наблюдение">
+    <header>Учебное наблюдение</header><h2>Как описать поведение группы?</h2>
+    <div class="observation-layout">
+      <div><p class="lead">Представим десять ошибок за игру. После скольких из них команда поддержала игрока?</p>
+        <label for="supported">Случаи поддержки <output id="value" for="supported">7 из 10</output></label>
+        <input id="supported" type="range" min="0" max="10" step="1" value="7">
+        <div id="formula" aria-live="polite"></div>
+      </div>
+      <figure><div id="chart" role="img" aria-label="Доля случаев с поддержкой и без неё"></div><figcaption>Доля случаев с поддержкой</figcaption></figure>
+    </div>
+    <p class="note">Это условный пример. Частоту действий можно подсчитать. Чтобы узнать мотивы игроков, понадобится беседа с ними.</p>
+  </section>
+
   <section class="slide closing" aria-label="Вывод и литература">
     <header>Вывод</header><h2>Как люди меняют правила?</h2>
     <div class="end-layout">
@@ -103,6 +118,7 @@
   <button id="prev" aria-label="Предыдущий слайд">←</button>
   <output id="count" aria-live="polite"></output>
   <button id="next" aria-label="Следующий слайд">→</button>
+  <button id="sound" class="full" aria-pressed="false">Звук выкл.</button>
   <button id="full" class="full">На весь экран</button>
 </nav>
 </body></html>
